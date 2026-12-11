@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015905-92C4-PolynomialTimeCommutingGraphRecognition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a deterministic polynomial-time algorithm that, given a finite simple undirected graph $X$ promised to be perfect, a cograph, or chordal, decides whether $X$ is isomorphic to the commuting graph $\\Gamma(G)$ of some finite group $G$?\n\nThe vertex set of $\\Gamma(G)$ is the whole group $G$. Two distinct vertices $g$ and $h$ are adjacent exactly when $gh=hg$. A single algorithm must accept every realizable graph in the promised classes and reject every other graph in those classes.",
+          "title": "Polynomial-time recognition of commuting graphs within three graph classes",
+          "value": "The question asks whether a promise about the input graph gives a polynomial-time algorithm for recognizing a graph of commutation in an arbitrary finite group."
+        },
+        "zh": {
+          "statement": "给定有限简单无向图 $X$，且已知它是完美图、余图或弦图。是否存在一个确定性多项式时间算法，判定 $X$ 是否同构于某个有限群 $G$ 的交换图 $\\Gamma(G)$？\n\n$\\Gamma(G)$ 的顶点是 $G$ 的全体元素。两个不同顶点 $g$ 和 $h$ 相邻当且仅当 $gh=hg$。同一个算法须接受承诺范围内每一张可实现为交换图的输入，并拒绝该范围内其余所有输入。",
+          "title": "三类图上的交换图多项式时间识别",
+          "value": "本题研究对输入图的类别作出承诺，能否使识别任意有限群的交换关系图具有多项式时间算法。"
+        }
+      },
+      "source": {
+        "authors": [
+          "V. Arvind",
+          "Peter J. Cameron",
+          "Xuanlong Ma",
+          "Natalia V. Maslova"
+        ],
+        "locator": "Section 1, Question 3, on page 3 of Aspects of the commuting graph, version five.",
+        "path": "README.md",
+        "prior_credit": "Arvind, Cameron, Ma, and Maslova posed the three-class question in the introduction. The same authors explicitly conjectured polynomial-time recognition for cographs and chordal graphs in the abstract.",
+        "revision": "97af046059a55b679832e980bcf1d7cee410cb14",
+        "sha256": "63216378649e5cbe43ca7a0e0108883fcdf70b1947281653c557be386c5bf43f"
+      },
+      "state": "preparing",
+      "target_digest": "e65e2b0895b92a5e4c5e33c5eeb412aabbc04e2133aaaac57dfd07a9813cbe21"
+    }
+  }
 }
