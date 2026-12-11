@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Graphs in overlapping classes satisfy the same promise and face the same decision. An empty graph passes the graph axioms.",
+      "clause": "promised-input",
+      "conclusion": "All labelled presentations of each promised graph are subject to the same termination and decision requirements.",
+      "definitions": "The Boolean matrix is a simple undirected graph when its diagonal is false and its entries are symmetric.",
+      "dependencies": "Question 1 supplies the simple undirected input convention. Question 3 supplies the three classes.",
+      "hypotheses": "After the two graph axioms, the domain is the disjunction of the three graph classes stated in Question 3.",
+      "nonvacuity": "A one-vertex graph satisfies the axioms and all three class predicates, so the input promise has an instance.",
+      "quantifiers": "For each natural vertex count the target quantifies every Boolean adjacency relation on the labelled vertex set.",
+      "scope_and_credit": "The four paper authors pose the restricted input recognition problem in Question 3 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty induced subgraph uses a zero-sized palette and an empty clique. A singleton uses size one.",
+      "clause": "perfect-graph",
+      "conclusion": "Witnesses of equal size force both optima to equal that size, by the clique lower bound. If the optima are equal, an optimal colouring and a maximum clique give the two witnesses.",
+      "definitions": "Any proper colouring uses at least as many colours as the size of any clique, so witnesses of the same size express equality of the two optima.",
+      "dependencies": "The correspondence uses the finite extrema in the standard definition of a perfect graph and the injectivity of a colouring on a clique.",
+      "hypotheses": "An injective embedding selects the vertices and preserves the input adjacency on them, giving an induced subgraph.",
+      "nonvacuity": "A complete graph has witnesses by giving each vertex a different colour and taking all vertices in each induced subgraph.",
+      "quantifiers": "Every injectively enumerated vertex subset is considered, with its own common size for a colouring palette and a clique.",
+      "scope_and_credit": "Question 3 uses the standard perfect graph class. The code spells out its definition through witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With fewer than four vertices there is no injective candidate. Any cograph satisfies the main promise.",
+      "clause": "cograph",
+      "conclusion": "The negated existence test rules out the induced four-vertex path and implements the cograph alternative.",
+      "definitions": "For four vertices in path order, adjacency is equivalent to their positions differing by one.",
+      "dependencies": "Section 10 Proposition 10.1 part a identifies cographs by the forbidden induced path.",
+      "hypotheses": "The equivalence is evaluated in the simple undirected adjacency relation supplied by the input.",
+      "nonvacuity": "The three-vertex path satisfies this predicate, while the four-vertex path violates it.",
+      "quantifiers": "The predicate excludes every injective enumeration of four vertices that witnesses an induced path.",
+      "scope_and_credit": "The definition supplies one of the input promises in the authors’ Question 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Triangles are allowed. An injective cycle witness is impossible when the cycle length exceeds the vertex count.",
+      "clause": "chordal-graph",
+      "conclusion": "The adjacency equivalence excludes chords, so the forbidden witnesses are exactly induced cycles of length at least four.",
+      "definitions": "A vertex is adjacent within the candidate cycle exactly to its cyclic predecessor and successor, using addition modulo the length.",
+      "dependencies": "Section 10 Proposition 10.1 part b gives the forbidden induced cycle characterization.",
+      "hypotheses": "The lower bound of four and the injectivity condition give an ordinary cycle of distinct vertices in the simple graph.",
+      "nonvacuity": "A tree satisfies the condition, and a graph consisting of an induced four-cycle violates it.",
+      "quantifiers": "For every natural cycle length of at least four, the predicate excludes an injective enumeration of that length.",
+      "scope_and_credit": "Chordality here is the class of the input graph listed in the authors’ Question 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The group identity and all central elements are retained as vertices. The explicit distinctness condition excludes loop edges.",
+      "clause": "full-group-realization",
+      "conclusion": "Transporting the group operations along a graph isomorphism gives the required law. A witnessing law gives the desired isomorphism by the identity map.",
+      "definitions": "The local multiplication is that of the chosen group structure. Edges are exactly distinct pairs with equal products in the two orders.",
+      "dependencies": "Section 1 defines the full commuting graph and Question 1 asks for a graph isomorphism. Section 2 specifies finite groups.",
+      "hypotheses": "The carrier is the finite input vertex set and the witness may be any group structure on that set.",
+      "nonvacuity": "The trivial group realizes the singleton graph. The empty carrier cannot hold the identity element of a group.",
+      "quantifiers": "For a given input the realization predicate asks for some group structure on all of its vertices and then checks every ordered pair.",
+      "scope_and_credit": "The group witness implements the recognition relation used by Question 3 over arbitrary finite groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At vertex count zero, the input is just the separator bit. That bit differs from the blank symbol.",
+      "clause": "input-encoding",
+      "conclusion": "The input has a unique decoding and length equal to the square of the vertex count plus the vertex count plus one.",
+      "definitions": "The prefix is a string of ones followed by a zero. The remaining bits are the entries by row and column in increasing index order.",
+      "dependencies": "Explicit labelled graphs and this matrix encoding translate in polynomial time. The source leaves graph encoding implicit.",
+      "hypotheses": "The adjacency matrix is given explicitly as a Boolean function on two finite index sets. Tape positions outside the input carry blanks.",
+      "nonvacuity": "The one-vertex and three-vertex examples both have encodings that the same machine can read.",
+      "quantifiers": "For every labelled input the same encoding sends the full adjacency matrix and a prefix determined by the vertex count to the initial tape.",
+      "scope_and_credit": "The encoding fixes a computational convention for Question 3 and preserves polynomial time on the promised inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Once a halting state is reached, every subsequent step preserves that configuration. The start state is distinct from either halt state.",
+      "clause": "uniform-deterministic-machine",
+      "conclusion": "The finite transition table implements a deterministic single-tape machine with a single step at each nonhalting configuration.",
+      "definitions": "The state and symbol types are finite. A total transition table determines the new state, written symbol and direction of movement.",
+      "dependencies": "Standard deterministic machine simulations preserve polynomial time for the explicit finite input encoding.",
+      "hypotheses": "A single machine starts at the designated initial state and its accepting and rejecting states are distinct.",
+      "nonvacuity": "Uniformity is substantive because admissible inputs can have both decision outcomes. The input quantifier cannot choose a separate machine.",
+      "quantifiers": "The numbers of extra states and symbols, the time-bound parameters and the transition table are all chosen before the universal input quantifiers.",
+      "scope_and_credit": "These machine choices make the ordinary deterministic algorithm in Question 3 explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The plus one allows a uniform bound at small lengths. A zero coefficient cannot meet the halt condition on a promised input because the start state is separate.",
+      "clause": "polynomial-halting",
+      "conclusion": "An accepting or rejecting state at the time bound is equivalent to having halted by that bound because both states absorb further steps.",
+      "definitions": "The base of the power is the input length increased by one. The bound multiplies that power by the fixed coefficient, and natural-number recursion iterates single steps.",
+      "dependencies": "The tie between the bounded endpoint and halting by the deadline uses the absorbing-state step rule immediately above.",
+      "hypotheses": "The runtime obligation applies to every simple graph in at least one promised class.",
+      "nonvacuity": "The singleton graph is an admissible input and requires termination. Closure of the halt states permits completion earlier than the bound.",
+      "quantifiers": "The coefficient and degree are shared by all promised inputs and the evaluation bound depends only on the current encoded input length.",
+      "scope_and_credit": "The runtime obligation formalizes the polynomial algorithm asked for in Question 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-vertex graph is accepted by any witness machine, and an empty input graph is rejected because it cannot carry a group law.",
+      "clause": "correct-decision",
+      "conclusion": "The machine accepts exactly when a realizing finite group exists. When no group realizes the input, halting forces rejection.",
+      "definitions": "Accept and reject are distinct halt states. Realizability asks for a group law whose commuting graph is the given graph.",
+      "dependencies": "The finite group realization predicate and the shared bounded run together give both directions of the decision condition.",
+      "hypotheses": "The decision obligation follows the class disjunction and applies to every presentation in its domain.",
+      "nonvacuity": "The trivial-group graph supplies a yes input. The three-vertex path supplies a no input since every group of order three is cyclic and has a complete commuting graph.",
+      "quantifiers": "The final-state condition and acceptance equivalence hold for each graph satisfying the axioms and the class promise.",
+      "scope_and_credit": "This line formalizes the yes-or-no question on page 3 posed by Arvind, Cameron, Ma and Maslova.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cdc7541fb0643e83433eb830bd93784710b62c58d1fc4af84eaaf6194ed3415a",
+  "repository": "lean4human/L4H-20261211-015905-92C4-PolynomialTimeCommutingGraphRecognition",
+  "reviewer_operation": "site-review-0AM0EI17FtGv1OVDkBWU1nYRmtOEutyoJrzxi1yVGZs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover the full independently numbered Question 3 of Arvind, Cameron, Ma and Maslova. The simple undirected input, all three class alternatives, full finite-group commuting graph, uniform decision procedure, polynomial deadline and correct accept and reject outcomes are all represented. The paper uses the abstract to highlight cographs and chordal graphs and adds perfect graphs in Question 3. The nearby restricted and quasipolynomial algorithms leave this complete polynomial-time decision question open in the cited version.",
+  "source_digest": "63216378649e5cbe43ca7a0e0108883fcdf70b1947281653c557be386c5bf43f",
+  "target_id": "proposition"
+}
