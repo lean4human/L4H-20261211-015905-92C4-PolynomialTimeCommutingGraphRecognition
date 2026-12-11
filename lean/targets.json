@@ -24,6 +24,30 @@
           "value": "本题研究对输入图的类别作出承诺，能否使识别任意有限群的交换关系图具有多项式时间算法。"
         }
       },
+      "review": {
+        "boundary_cases": "The encoding handles an empty vertex set, which has no group structure. The singleton is realizable. Triangles do not violate chordality.",
+        "correspondence": {
+          "conclusion": "One deterministic machine with fixed polynomial time parameters must halt on each promised input and accept precisely when the graph is realizable.",
+          "correspondence": "A realizing finite group can be transported to the labelled vertices along a graph isomorphism. The machine and explicit graph encoding give the usual polynomial-time decision question.",
+          "definitions": "The target uses simple undirected graphs, the standard definitions of the three input classes, and the full commuting graph of a finite group.",
+          "hypotheses": "The adjacency matrix is symmetric and has zero diagonal. Membership in at least one of the three graph classes is the input promise.",
+          "reviewer": "site-review-0AM0EI17FtGv1OVDkBWU1nYRmtOEutyoJrzxi1yVGZs",
+          "scope": "The four cited authors ask this stand-alone question in the introduction. The fixed proof on non-isoclinic group pairs answers the second sentence of the separate Question 4.",
+          "source_statement": "Section 1 Question 3 on page 3 of arXiv version five asks for a polynomial algorithm on inputs promised to be perfect, cographs or chordal graphs."
+        },
+        "dependencies": "The mathematical links are the graph definitions, transport of a group structure, and the polynomial-time equivalence of standard machine models and explicit encodings.",
+        "domains": "The universal input ranges over each finite labelled simple undirected graph in the promise. Realization ranges over arbitrary finite groups of the input size.",
+        "evidence": {
+          "audit_sha256": "0ad91b7566a527bbac6a2d3f4c3937e9ed80ea0925e4892be6148354ee2f3571",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cdc7541fb0643e83433eb830bd93784710b62c58d1fc4af84eaaf6194ed3415a"
+        },
+        "nonvacuity": "Both decision outcomes have promised instances. The singleton is the graph of the trivial group and the three-vertex path cannot be the graph of a group of order three.",
+        "preparer": "site-publication-97af046059a55b679832e980bcf1d7cee410cb14",
+        "reviewer": "site-review-0AM0EI17FtGv1OVDkBWU1nYRmtOEutyoJrzxi1yVGZs",
+        "source_sha256": "63216378649e5cbe43ca7a0e0108883fcdf70b1947281653c557be386c5bf43f",
+        "target_digest": "e65e2b0895b92a5e4c5e33c5eeb412aabbc04e2133aaaac57dfd07a9813cbe21"
+      },
       "source": {
         "authors": [
           "V. Arvind",
@@ -37,7 +61,7 @@
         "revision": "97af046059a55b679832e980bcf1d7cee410cb14",
         "sha256": "63216378649e5cbe43ca7a0e0108883fcdf70b1947281653c557be386c5bf43f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e65e2b0895b92a5e4c5e33c5eeb412aabbc04e2133aaaac57dfd07a9813cbe21"
     }
   }
