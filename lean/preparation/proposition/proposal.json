@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a finite simple undirected graph $X$ promised to be perfect, a cograph, or chordal",
+      "id": "promised-input",
+      "lean_fragment": "      ∀ (n : ℕ) (adj : Fin n → Fin n → Bool),\n        (∀ i, adj i i = false) →\n        (∀ i j, adj i j = adj j i) →\n        (perfect n adj ∨ cograph n adj ∨ chordal n adj) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is perfect if $\\chi(H)=\\omega(H)$ for every induced subgraph $H$, where $\\chi(H)$ is the chromatic number and $\\omega(H)$ is the clique number.",
+      "id": "perfect-graph",
+      "lean_fragment": "  let perfect := fun (n : ℕ) (adj : Fin n → Fin n → Bool) =>\n    ∀ (m : ℕ) (vertices : Fin m → Fin n), Function.Injective vertices →\n      ∃ k : ℕ,\n        (∃ color : Fin m → Fin k,\n          ∀ i j, adj (vertices i) (vertices j) = true → color i ≠ color j) ∧\n        (∃ clique : Fin k → Fin m, Function.Injective clique ∧\n          ∀ i j, i ≠ j → adj (vertices (clique i)) (vertices (clique j)) = true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cograph has no induced path on four vertices",
+      "id": "cograph",
+      "lean_fragment": "  let cograph := fun (n : ℕ) (adj : Fin n → Fin n → Bool) =>\n    ¬ (∃ path : Fin 4 → Fin n, Function.Injective path ∧\n      ∀ i j, adj (path i) (path j) = true ↔ i.val + 1 = j.val ∨ j.val + 1 = i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a chordal graph has no induced cycle of length at least four.",
+      "id": "chordal-graph",
+      "lean_fragment": "  let chordal := fun (n : ℕ) (adj : Fin n → Fin n → Bool) =>\n    ∀ k : ℕ, 4 ≤ k →\n      ¬ (∃ cycle : Fin k → Fin n, Function.Injective cycle ∧\n        ∀ i j, adj (cycle i) (cycle j) = true ↔\n          (i.val + 1) % k = j.val ∨ (j.val + 1) % k = i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set of $\\Gamma(G)$ is the whole group $G$. Two distinct vertices $g$ and $h$ are adjacent exactly when $gh=hg$.",
+      "id": "full-group-realization",
+      "lean_fragment": "  let groupMul := fun (α : Type) (group : Group α) (a b : α) =>\n    letI : Group α := group\n    a * b\n  let realizes := fun (n : ℕ) (adj : Fin n → Fin n → Bool) =>\n    ∃ group : Group (Fin n),\n      ∀ i j : Fin n, adj i j = true ↔\n        i ≠ j ∧ groupMul (Fin n) group i j = groupMul (Fin n) group j i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target encodes a graph on $n$ labeled vertices as $n$ ones, a zero separator, and the adjacency matrix in row order.",
+      "id": "input-encoding",
+      "lean_fragment": "        let input := List.replicate n true ++ [false] ++\n          (List.ofFn (fun row : Fin n => List.ofFn (adj row))).flatten\n        let initialTape : ℤ → Symbol := fun p =>\n          if 0 ≤ p then Sum.inl (input[p.toNat]?) else Sum.inl none",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a deterministic polynomial-time algorithm",
+      "id": "uniform-deterministic-machine",
+      "lean_fragment": "  ∃ stateCount extraSymbols coefficient degree : ℕ,\n    let State := Option Bool ⊕ Fin stateCount\n    let Symbol := Option Bool ⊕ Fin extraSymbols\n    let Configuration := State × ℤ × (ℤ → Symbol)\n    ∃ transition : State → Symbol → State × Symbol × Bool,\n      let start : State := Sum.inl none\n      let accept : State := Sum.inl (some true)\n      let reject : State := Sum.inl (some false)\n      let step : Configuration → Configuration := fun config =>\n        let (state, head, tape) := config\n        if state = accept ∨ state = reject then config\n        else\n          let (nextState, written, moveRight) := transition state (tape head)\n          let nextHead := if moveRight then head + 1 else head - 1\n          (nextState, nextHead, fun p => if p = head then written else tape p)\n      ∀ (n : ℕ) (adj : Fin n → Fin n → Bool),\n        (∀ i, adj i i = false) →\n        (∀ i j, adj i j = adj j i) →\n        (perfect n adj ∨ cograph n adj ∨ chordal n adj) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A deterministic single-tape Turing machine must reach its accepting or rejecting state within $C(L+1)^d$ steps on every promised input, where $L$ is the input length and $C$ and $d$ are fixed natural numbers.",
+      "id": "polynomial-halting",
+      "lean_fragment": "        let bound := coefficient * (input.length + 1) ^ degree\n        let finalConfig := Nat.rec (motive := fun _ => Configuration)\n          (start, 0, initialTape) (fun _ config => step config) bound\n        (finalConfig.1 = accept ∨ finalConfig.1 = reject) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A single algorithm must accept every realizable graph in the promised classes and reject every other graph in those classes.",
+      "id": "correct-decision",
+      "lean_fragment": "        (finalConfig.1 = accept ∨ finalConfig.1 = reject) ∧\n          (finalConfig.1 = accept ↔ realizes n adj)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97af046059a55b679832e980bcf1d7cee410cb14",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for one uniform deterministic polynomial-time algorithm on the promised classes and expresses group realizability on the input vertex set.",
+      "credit": "V. Arvind, Peter J. Cameron, Xuanlong Ma, and Natalia V. Maslova pose the question for perfect graphs, cographs, and chordal graphs in Question 3 of Aspects of the commuting graph. Their abstract explicitly conjectures polynomial-time recognition for cographs and chordal graphs.",
+      "motivation": "A promise about the structure of the input graph may make it easier to recognize which graphs arise from commutation in finite groups.",
+      "statement": "Is there a deterministic polynomial-time algorithm that, given a finite simple undirected graph $X$ promised to be perfect, a cograph, or chordal, decides whether $X$ is isomorphic to the commuting graph $\\Gamma(G)$ of some finite group $G$?\n\nThe vertex set of $\\Gamma(G)$ is the whole group $G$. Two distinct vertices $g$ and $h$ are adjacent exactly when $gh=hg$. A single algorithm must accept every realizable graph in the promised classes and reject every other graph in those classes.",
+      "title": "Polynomial-time recognition of commuting graphs within three graph classes"
+    },
+    "zh": {
+      "contribution": "目标询问这三类输入图能否共用一个确定性多项式时间判定算法，并用输入图顶点集上的群结构刻画可实现性。",
+      "credit": "V. Arvind、Peter J. Cameron、Xuanlong Ma 与 Natalia V. Maslova 在 Aspects of the commuting graph 的问题 3 中提出了涵盖完美图、余图和弦图的识别问题，并在摘要中明确猜想余图和弦图可以在多项式时间内识别。",
+      "motivation": "对输入图的结构作出承诺，可能有助于判定哪些图可以由有限群的交换关系实现。",
+      "statement": "给定有限简单无向图 $X$，且已知它是完美图、余图或弦图。是否存在一个确定性多项式时间算法，判定 $X$ 是否同构于某个有限群 $G$ 的交换图 $\\Gamma(G)$？\n\n$\\Gamma(G)$ 的顶点是 $G$ 的全体元素。两个不同顶点 $g$ 和 $h$ 相邻当且仅当 $gh=hg$。同一个算法须接受承诺范围内每一张可实现为交换图的输入，并拒绝该范围内其余所有输入。",
+      "title": "三类图上的交换图多项式时间识别"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015905-92C4-PolynomialTimeCommutingGraphRecognition",
+  "review_scope": {
+    "boundary_cases": "The encoding handles an empty vertex set, which has no group structure. The singleton is realizable. Triangles do not violate chordality.",
+    "correspondence": {
+      "conclusion": "One deterministic machine with fixed polynomial time parameters must halt on each promised input and accept precisely when the graph is realizable.",
+      "correspondence": "A realizing finite group can be transported to the labelled vertices along a graph isomorphism. The machine and explicit graph encoding give the usual polynomial-time decision question.",
+      "definitions": "The target uses simple undirected graphs, the standard definitions of the three input classes, and the full commuting graph of a finite group.",
+      "hypotheses": "The adjacency matrix is symmetric and has zero diagonal. Membership in at least one of the three graph classes is the input promise.",
+      "reviewer": "site-review-0AM0EI17FtGv1OVDkBWU1nYRmtOEutyoJrzxi1yVGZs",
+      "scope": "The four cited authors ask this stand-alone question in the introduction. The fixed proof on non-isoclinic group pairs answers the second sentence of the separate Question 4.",
+      "source_statement": "Section 1 Question 3 on page 3 of arXiv version five asks for a polynomial algorithm on inputs promised to be perfect, cographs or chordal graphs."
+    },
+    "dependencies": "The mathematical links are the graph definitions, transport of a group structure, and the polynomial-time equivalence of standard machine models and explicit encodings.",
+    "domains": "The universal input ranges over each finite labelled simple undirected graph in the promise. Realization ranges over arbitrary finite groups of the input size.",
+    "nonvacuity": "Both decision outcomes have promised instances. The singleton is the graph of the trivial group and the three-vertex path cannot be the graph of a group of order three.",
+    "preparer": "site-publication-97af046059a55b679832e980bcf1d7cee410cb14",
+    "reviewer": "site-review-0AM0EI17FtGv1OVDkBWU1nYRmtOEutyoJrzxi1yVGZs",
+    "source_sha256": "63216378649e5cbe43ca7a0e0108883fcdf70b1947281653c557be386c5bf43f",
+    "target_digest": "e65e2b0895b92a5e4c5e33c5eeb412aabbc04e2133aaaac57dfd07a9813cbe21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "V. Arvind",
+      "Peter J. Cameron",
+      "Xuanlong Ma",
+      "Natalia V. Maslova"
+    ],
+    "locator": "Section 1, Question 3, on page 3 of Aspects of the commuting graph, version five.",
+    "path": "README.md",
+    "prior_credit": "Arvind, Cameron, Ma, and Maslova posed the three-class question in the introduction. The same authors explicitly conjectured polynomial-time recognition for cographs and chordal graphs in the abstract.",
+    "revision": "97af046059a55b679832e980bcf1d7cee410cb14",
+    "sha256": "63216378649e5cbe43ca7a0e0108883fcdf70b1947281653c557be386c5bf43f"
+  },
+  "source_digest": "63216378649e5cbe43ca7a0e0108883fcdf70b1947281653c557be386c5bf43f",
+  "sources": {
+    "README.md": {
+      "sha256": "63216378649e5cbe43ca7a0e0108883fcdf70b1947281653c557be386c5bf43f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let perfect := fun (n : ℕ) (adj : Fin n → Fin n → Bool) =>\n    ∀ (m : ℕ) (vertices : Fin m → Fin n), Function.Injective vertices →\n      ∃ k : ℕ,\n        (∃ color : Fin m → Fin k,\n          ∀ i j, adj (vertices i) (vertices j) = true → color i ≠ color j) ∧\n        (∃ clique : Fin k → Fin m, Function.Injective clique ∧\n          ∀ i j, i ≠ j → adj (vertices (clique i)) (vertices (clique j)) = true)\n  let cograph := fun (n : ℕ) (adj : Fin n → Fin n → Bool) =>\n    ¬ (∃ path : Fin 4 → Fin n, Function.Injective path ∧\n      ∀ i j, adj (path i) (path j) = true ↔ i.val + 1 = j.val ∨ j.val + 1 = i.val)\n  let chordal := fun (n : ℕ) (adj : Fin n → Fin n → Bool) =>\n    ∀ k : ℕ, 4 ≤ k →\n      ¬ (∃ cycle : Fin k → Fin n, Function.Injective cycle ∧\n        ∀ i j, adj (cycle i) (cycle j) = true ↔\n          (i.val + 1) % k = j.val ∨ (j.val + 1) % k = i.val)\n  let groupMul := fun (α : Type) (group : Group α) (a b : α) =>\n    letI : Group α := group\n    a * b\n  let realizes := fun (n : ℕ) (adj : Fin n → Fin n → Bool) =>\n    ∃ group : Group (Fin n),\n      ∀ i j : Fin n, adj i j = true ↔\n        i ≠ j ∧ groupMul (Fin n) group i j = groupMul (Fin n) group j i\n  ∃ stateCount extraSymbols coefficient degree : ℕ,\n    let State := Option Bool ⊕ Fin stateCount\n    let Symbol := Option Bool ⊕ Fin extraSymbols\n    let Configuration := State × ℤ × (ℤ → Symbol)\n    ∃ transition : State → Symbol → State × Symbol × Bool,\n      let start : State := Sum.inl none\n      let accept : State := Sum.inl (some true)\n      let reject : State := Sum.inl (some false)\n      let step : Configuration → Configuration := fun config =>\n        let (state, head, tape) := config\n        if state = accept ∨ state = reject then config\n        else\n          let (nextState, written, moveRight) := transition state (tape head)\n          let nextHead := if moveRight then head + 1 else head - 1\n          (nextState, nextHead, fun p => if p = head then written else tape p)\n      ∀ (n : ℕ) (adj : Fin n → Fin n → Bool),\n        (∀ i, adj i i = false) →\n        (∀ i j, adj i j = adj j i) →\n        (perfect n adj ∨ cograph n adj ∨ chordal n adj) →\n        let input := List.replicate n true ++ [false] ++\n          (List.ofFn (fun row : Fin n => List.ofFn (adj row))).flatten\n        let initialTape : ℤ → Symbol := fun p =>\n          if 0 ≤ p then Sum.inl (input[p.toNat]?) else Sum.inl none\n        let bound := coefficient * (input.length + 1) ^ degree\n        let finalConfig := Nat.rec (motive := fun _ => Configuration)\n          (start, 0, initialTape) (fun _ config => step config) bound\n        (finalConfig.1 = accept ∨ finalConfig.1 = reject) ∧\n          (finalConfig.1 = accept ↔ realizes n adj)\n",
+    "state": "preparing",
+    "target_digest": "e65e2b0895b92a5e4c5e33c5eeb412aabbc04e2133aaaac57dfd07a9813cbe21"
+  },
+  "target_id": "proposition"
+}
